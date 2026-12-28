@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>ちびっこ目線</title>
+<meta name="claude:search" content="1歳半の子どもの目の高さ（70cm）になって、おうち・街・ショッピングモールを歩く、大人向けの3D体験アプリ。気になるものを見つけると操作を振りほどいて勝手に歩き出す。出来事のあとに、子どもの感じ方と大人から見た危険をくらべる短いふり返りが出る。">
+<meta name="description" content="1歳半の子どもの目の高さで、おうち・街・ショッピングモールを歩く3D体験。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
+<meta name="theme-color" content="#2b2119"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261229a">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head><body>
+<!-- build 2026-12-29a -->
+<canvas id="c" aria-label="子どもの目線の3D画面"></canvas>
+<div id="hud" hidden>
+  <div id="count" role="img"></div>
+  <div id="think"></div><div id="low"><div id="cap" aria-live="polite"></div><div id="note"></div></div>
+  <div id="ruler"><b>70</b><span>cm</span></div>
+  <div id="stick"><i class="ring"></i><i class="up"></i><i id="line"></i><div id="knob"></div><div id="ghost"></div><p id="slabel"></p></div>
+  <div id="hint"></div>
+  <div id="btns"><button id="call"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l6 5V4L8 9z"/><path class="l" d="M17 8.5c1.6 2 1.6 5 0 7M19.6 6c3 3.4 3 8.6 0 12"/></svg><span>よぶ</span></button><button id="tall"><svg viewBox="0 0 24 24"><path d="M12 2l6 7h-4v6h-4V9H6z"/><path class="l" d="M5 20h14"/></svg><span>おとな</span></button></div>
+</div>
+<nav id="corner"><button id="mute" aria-label="音">♪</button><button id="help" aria-label="遊び方">？</button></nav>
+<div id="title">
+  <div class="tt"><h1>ちびっこ<ruby>目線<rt>めせん</rt></ruby></h1><p>1<ruby>歳半<rt>さいはん</rt></ruby>の<ruby>子<rt>こ</rt></ruby>どもには、<ruby>世界<rt>せかい</rt></ruby>がこう<ruby>見<rt>み</rt></ruby>える。</p></div>
+  <div class="eye"><button id="eyeb"><b id="eyen">155</b><small>cm</small><span id="eyet"></span></button><input id="eyer" type="range" min="0" max="100" value="0" aria-label="目の高さ"></div>
+  <div class="places" id="places"></div>
+</div>
+<div id="how" class="over"></div><div id="card" class="over"></div><div id="sum" class="over"></div>
+<div id="load"><p>よみこみ<ruby>中<rt>ちゅう</rt></ruby></p><i><b></b></i></div>
+<div id="turn"><svg viewBox="0 0 80 60"><rect x="8" y="6" width="26" height="46" rx="4"/><path d="M42 20c12 0 20 6 22 16m0 0l6-7m-6 7l-8-5"/><rect class="d" x="42" y="38" width="34" height="18" rx="3"/></svg><p><ruby>画面<rt>がめん</rt></ruby>を<ruby>横<rt>よこ</rt></ruby>むきにしてください</p></div>
+<small id="ver">v2026-12-29a</small>
+<script type="module" src="js/main.js?v=20261229a"></script>
+</body></html>
