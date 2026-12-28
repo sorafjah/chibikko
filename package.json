@@ -1,0 +1,1 @@
+{ "name": "chibikko", "private": true, "type": "module", "scripts": { "bake": "node tools/bake.mjs all 768" } }

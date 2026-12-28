@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ちびっこ目線</title>
+<meta name="claude:search" content="1歳2か月の子どもの目の高さ（68cm）で、家・街・商業施設を歩く一人称3D体験。大人向け。気になるものを見つけると操作を振りほどいて勝手に歩き、出来事のあとに子どもの気持ちと大人から見た危険をふり返る。育児・保育・安全教育の疑似体験シミュレーター。">
+<meta name="description" content="1歳2か月の子どもの目の高さで、家・街・お店を歩いてみる、大人のための疑似体験。">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f7c948">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="ちびっこ目線">
+<meta property="og:description" content="1歳2か月の目の高さで、家・街・お店を歩いてみる。大人のための疑似体験。">
+<meta property="og:image" content="https://sorafjah.github.io/chibikko/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="is-title">
+<canvas id="view" aria-label="子どもの目から見た景色"></canvas>
+<div id="edge"></div><div id="lick"></div><div id="fade"></div>
+
+<div id="hud">
+  <div id="say" aria-live="polite"></div>
+  <div id="think" aria-live="polite"></div>
+  <div id="note"></div>
+  <canvas id="stick" width="440" height="440" aria-label="歩くコントローラー"></canvas>
+  <div id="hintL">ここで あるく</div>
+  <div id="hintR">画面をなぞると<br>見まわせます</div>
+  <button id="act" type="button"><i></i><span></span></button>
+  <div id="top">
+    <button id="quit" type="button" aria-label="中断メニュー"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+    <div id="found" aria-label="見つけた出来事"></div>
+  </div>
+</div>
+
+<div id="ruler"><div class="bar"></div><b id="mark"><span></span></b></div>
+
+<main id="title">
+  <div class="head">
+    <h1>ちびっこ<br>目線</h1>
+    <p>はる、1歳2か月。目の高さは68センチ。<br>この子になって、歩いてみてください。</p>
+  </div>
+  <nav id="places" aria-label="場所をえらぶ"></nav>
+  <div class="opts">
+    <button id="sway" type="button"></button><button id="snd" type="button"></button><button id="about" type="button">このアプリについて</button>
+  </div>
+</main>
+
+<section id="card" role="dialog" aria-label="ふり返り"><div class="in"></div></section>
+<section id="end" role="dialog" aria-label="おわりのふり返り"><div class="in"></div></section>
+<section id="menu" role="dialog" aria-label="メニュー"><div class="in"></div></section>
+<div id="load"><p>じゅんび中</p><i><b></b></i></div>
+<noscript>JavaScript を有効にしてください。</noscript>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
