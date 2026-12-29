@@ -1,9 +1,9 @@
 // 3つの場所で共通に使う物：空、日ざし、犬、カーテン、植木など
 import * as T from 'three';
-import {patch,mat,blob,glowTex} from './gfx.js?v=20261229a';
-import {F,solid,sdf,smin,ell,capd} from './kit.js?v=20261229a';
-import {makeDog} from './dog/index.js?v=20261229a';
-import {CFG,clamp,damp,angd} from './cfg.js?v=20261229a';
+import {patch,mat,blob,glowTex} from './gfx.js?v=20261229b';
+import {F,solid,sdf,smin,ell,capd} from './kit.js?v=20261229b';
+import {makeDog} from './dog/index.js?v=20261229b';
+import {CFG,clamp,damp,angd} from './cfg.js?v=20261229b';
 export function sky(top='#4f8fd6',hor='#cfe4f3',sunDir=[.3,.6,.7],cloud=.6){
   const m=patch(new T.ShaderMaterial({side:T.BackSide,depthWrite:false,uniforms:{a:{value:new T.Color(top)},b:{value:new T.Color(hor)},s:{value:new T.Vector3(...sunDir).normalize()},k:{value:cloud}},
     vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}',
@@ -20,12 +20,12 @@ export class Dog{
   constructor(size=1.4,shells=7){this.g=makeDog({size,shells,act:'nap'});this.t=0;this.yaw=0;this.path=null;this.v=0;this.size=size;this.sp=.42*size;this.act='nap';const b=blob(.8*size*.75,.95*size*.75,.6);b.position.y=.01;this.g.add(b);this.ready=this.g.userData.ready.then(()=>{this.g.traverse(o=>{if(o.isMesh)o.frustumCulled=false;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m&&patch(m))})})}
   at(x,z,yaw){this.g.position.set(x,0,z);this.yaw=yaw;return this}
   do(a){this.act=a;if(!this.path)this.g.userData.act(a);return this}
-  walk(pts,then='stand'){this.path=pts.map(p=>[...p]);this.then=then;this.g.userData.act('sneak')}
+  walk(pts,then='stand',act='sneak',sp){this.path=pts.map(p=>[...p]);this.then=then;this.now=sp||this.sp;this.g.userData.act(act)}
   get x(){return this.g.position.x}get z(){return this.g.position.z}
   head(v){return this.g.userData.head?this.g.userData.head(v):v.copy(this.g.position)}
-  update(dt){this.t+=dt;if(this.path){const p=this.path[0],dx=p[0]-this.x,dz=p[1]-this.z,L=Math.hypot(dx,dz);if(L<.06){this.path.shift();if(!this.path.length){this.path=null;this.do(this.then)}}else{const a=angd(this.yaw,Math.atan2(dx,dz));this.yaw+=clamp(a,-2.4*dt,2.4*dt);const s=this.sp*Math.max(.15,Math.cos(a))*dt;this.g.position.x+=dx/L*s;this.g.position.z+=dz/L*s}}
+  update(dt){this.t+=dt;if(this.path){const p=this.path[0],dx=p[0]-this.x,dz=p[1]-this.z,L=Math.hypot(dx,dz);if(L<.06){this.path.shift();if(!this.path.length){this.path=null;this.do(this.then)}}else{const a=angd(this.yaw,Math.atan2(dx,dz));this.yaw+=clamp(a,-2.4*dt,2.4*dt);const s=this.now*Math.max(.15,Math.cos(a))*dt;this.g.position.x+=dx/L*s;this.g.position.z+=dz/L*s}}
     else if(this.yawTo!=null){const a=angd(this.yaw,this.yawTo);this.yaw+=clamp(a,-3*dt,3*dt);if(Math.abs(a)<.03)this.yawTo=null}
-    this.g.rotation.y=this.yaw;this.g.userData.update(this.t)}
+    const k=this.rear||0;this.g.rotation.set(-k*.62,this.yaw,0,'YXZ');this.g.position.y=k*.20*this.size;this.g.userData.update(this.t)}
 }
 // ひだのある布
 export function drape(w,h,folds,depth,o={}){const n=folds*8,g=new T.PlaneGeometry(w,h,n,o.seg||6),p=g.attributes.position;for(let i=0;i<p.count;i++){const u=p.getX(i)/w+.5,y=p.getY(i)/h+.5;const k=o.even?1:.7+.3*(1-y);p.setZ(i,Math.sin(u*folds*6.283+Math.sin(u*9)*.5)*depth*k+Math.sin(u*31+y*3)*depth*.12)}g.computeVertexNormals();return g}

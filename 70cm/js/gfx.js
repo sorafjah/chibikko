@@ -1,6 +1,6 @@
 // 絵づくり：描画、材料、テクスチャ（すべてコードで描く）
 import * as T from 'three';
-import {CFG,rnd} from './cfg.js?v=20261229a';
+import {CFG,rnd} from './cfg.js?v=20261229b';
 
 // ぜんぶの材料で 共有する 画面の調子（色の うすれ、注目の輪、まわりの暗さ）
 export const G={

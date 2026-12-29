@@ -1,0 +1,6 @@
+// 全部のふり返りカードとまとめが はみ出さないか（2つの年齢）
+import {open} from './lib.mjs';const[w,h,tag]=process.argv.slice(2);const{p,close}=await open({w:+w,h:+h,touch:true});
+const r=await p.evaluate(async()=>{const{ui}=await import('/js/ui.js?v=20261229b'),{TX}=await import('/js/texts.js?v=20261229b');const c=document.createElement('canvas');c.width=560;c.height=294;const out=[];document.querySelector('#title')?.classList.remove('on');
+for(const a of['baby','kid']){__game.api.age(a);const ids=a==='baby'?Object.keys(TX.ev):Object.keys(TX.ev6);for(const id of ids){try{ui.card(id,[c,c],()=>{});}catch(e){out.push(id+' '+e.message);continue}const s=document.querySelector('#card .sheet'),k=[...s.querySelectorAll('.two>*,.tip,.dots,h2')].filter(e=>e.scrollHeight>e.clientHeight+3&&e.clientHeight).map(e=>e.className||e.tagName);const f=s.querySelector('.foot')?.getBoundingClientRect(),t=Math.max(...[...s.querySelectorAll('.two p,.two div')].map(e=>e.getBoundingClientRect().bottom));if(s.scrollHeight>s.clientHeight+1||k.length||f&&t>f.top+2)out.push(a+' '+id+' '+s.scrollHeight+'/'+s.clientHeight+' '+k+' '+(f?Math.round(t-f.top):''))}
+document.querySelector('#card').classList.remove('on')}return out});
+console.log(tag,r.length?r.join('\n'):'はみ出しなし');await close();

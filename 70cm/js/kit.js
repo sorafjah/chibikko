@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js';
-import {mat,SIZE} from './gfx.js?v=20261229a';
+import {mat,SIZE} from './gfx.js?v=20261229b';
 const C=new T.Color(),v3=(x,y,z)=>new T.Vector3(x,y,z);
 
 // 色と、メートルに合わせた模様の場所を つける
@@ -70,8 +70,8 @@ const ED=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7
 
 // ---- 道さがし（家具を よけて歩く）
 export class Nav{
-  constructor(col,b,r=.17,h=.13){this.b=b;this.h=h;const W=this.W=Math.ceil((b[1]-b[0])/h),H=this.H=Math.ceil((b[3]-b[2])/h);this.g=new Uint8Array(W*H);
-    for(const c of col){if(c.y0>.62||c.y1<.09)continue;const a=Math.floor((c.x0-r-b[0])/h),A=Math.ceil((c.x1+r-b[0])/h),z=Math.floor((c.z0-r-b[2])/h),Z=Math.ceil((c.z1+r-b[2])/h);for(let j=Math.max(0,z);j<Math.min(H,Z);j++)for(let i=Math.max(0,a);i<Math.min(W,A);i++)this.g[j*W+i]=1}}
+  constructor(col,b,top=.62,r=.17,h=.13){this.b=b;this.h=h;const W=this.W=Math.ceil((b[1]-b[0])/h),H=this.H=Math.ceil((b[3]-b[2])/h);this.g=new Uint8Array(W*H);
+    for(const c of col){if(c.y0>top||c.y1<.09)continue;const a=Math.ceil((c.x0-r-b[0])/h-.5),A=Math.floor((c.x1+r-b[0])/h-.5)+1,z=Math.ceil((c.z0-r-b[2])/h-.5),Z=Math.floor((c.z1+r-b[2])/h-.5)+1;for(let j=Math.max(0,z);j<Math.min(H,Z);j++)for(let i=Math.max(0,a);i<Math.min(W,A);i++)this.g[j*W+i]=1}}
   cell(x,z){return[Math.min(this.W-1,Math.max(0,Math.floor((x-this.b[0])/this.h))),Math.min(this.H-1,Math.max(0,Math.floor((z-this.b[2])/this.h)))]}
   free(i,j){let best=null,bd=1e9;for(let r=0;r<14&&!best;r++)for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){if(Math.max(Math.abs(x),Math.abs(y))!==r)continue;const a=i+x,b=j+y;if(a<0||b<0||a>=this.W||b>=this.H||this.g[b*this.W+a])continue;const d=x*x+y*y;if(d<bd){bd=d;best=[a,b]}}return best||[i,j]}
   see(a,b){const n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*2);for(let k=0;k<=n;k++){const t=k/n,i=Math.round(a[0]+(b[0]-a[0])*t),j=Math.round(a[1]+(b[1]-a[1])*t);if(this.g[j*this.W+i])return false}return true}

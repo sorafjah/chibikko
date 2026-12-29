@@ -3,13 +3,13 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {patch,blob} from './gfx.js?v=20261229a';
-import {clamp,damp,angd} from './cfg.js?v=20261229a';
+import {patch,blob} from './gfx.js?v=20261229b';
+import {clamp,damp,angd} from './cfg.js?v=20261229b';
 const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
 // 絵は <img> で読む（fetch(blob:) を止めているページでも 服や顔の絵が出るように）
 L.register(p=>{p.textureLoader=new T.TextureLoader(p.options.manager);return{name:'img'}});
 const cache={};
-export const loadPerson=n=>cache[n]||(cache[n]=L.loadAsync(`model/${n}.glb?v=20261229a`).then(f=>{f.scene.traverse(o=>{if(o.isMesh){const m=o.material;if(!m.userData.fix){m.userData.fix=1;if(m.userData.gain)m.color.multiplyScalar(m.userData.gain);if(/hair|lash/.test(m.name))m.side=T.DoubleSide;m.metalness=0;if(m.name==='skin')m.color.setRGB(1.16,1.0,.90)}}});return f}));
+export const loadPerson=n=>cache[n]||(cache[n]=L.loadAsync(`model/${n}.glb?v=20261229b`).then(f=>{f.scene.traverse(o=>{if(o.isMesh){const m=o.material;if(!m.userData.fix){m.userData.fix=1;if(m.userData.gain)m.color.multiplyScalar(m.userData.gain);if(/hair|lash/.test(m.name))m.side=T.DoubleSide;m.metalness=0;if(m.name==='skin')m.color.setRGB(1.16,1.0,.90)}}});return f}));
 const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),d=new T.Vector3(),e=new T.Vector3(),q=new T.Quaternion(),q2=new T.Quaternion(),q3=new T.Quaternion(),ID=new T.Quaternion(),UP=new T.Vector3(0,1,0);
 export class Person{
   // look: {top, bottom, hair, skin, s(大きさ)} 色は指定した所だけ かえる

@@ -1,7 +1,7 @@
 // 大きめの作り物：車、バス、自転車、ハト、うさぎの着ぐるみ
 import * as T from 'three';
-import {F,solid,sdf,smin,ell,capd} from './kit.js?v=20261229a';
-import {mat,picMat,blob} from './gfx.js?v=20261229a';
+import {F,solid,sdf,smin,ell,capd} from './kit.js?v=20261229b';
+import {mat,picMat,blob} from './gfx.js?v=20261229b';
 const PI=Math.PI,S=Math.sin,C=Math.cos;
 const arch=(cx,r,y,n=9)=>{const o=[];for(let i=0;i<=n;i++){const a=PI*i/n;o.push([cx+C(a)*r,y+S(a)*r])}return o};
 const wheel=(x,z,r=.31,w=.2)=>[['paint',F.cyl(r,r,w,28),{x,y:r,z,rz:PI/2},'#1c1d20'],['metal',F.cyl(r*.62,r*.62,w+.012,20),{x,y:r,z,rz:PI/2},'#aeb4b8'],['metal',F.cyl(r*.2,r*.2,w+.03,12),{x,y:r,z,rz:PI/2},'#6d7377'],...[0,1,2,3,4].map(i=>['paint',F.box(w+.016,r*.34,.045),{x,y:r+C(i*1.2566)*r*.42,z:z+S(i*1.2566)*r*.42,rx:i*1.2566},'#33373b'])];
